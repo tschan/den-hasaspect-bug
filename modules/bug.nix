@@ -5,62 +5,33 @@
     test-something = denTest (
       {
         den,
+        lib,
         igloo, # igloo = nixosConfigurations.igloo.config
         ...
       }:
-      let inherit (den.lib) policy; in
       {
-        den.hosts.x86_64-linux.iceberg.users.tux = { };
         den.hosts.x86_64-linux.igloo.users.tux = { };
 
         den.aspects.test.nixos = { };
 
-        den.aspects.iceberg.includes = [
-          den.aspects.test
-        ];
+        den.aspects.effect = {
+          homeManager = {host, ...}: {
+            home.username = if host.hasAspect den.aspects.test then lib.mkForce "right" else lib.mkForce "wrong";
+          };
+        };
 
-        den.aspects.igloo.includes = [
-          (policy.when ({host, ...}: host.hasAspect den.aspects.test) {
-            nixos.networking.hostName = "wrong";
-          })
-        ];
+        den.aspects.igloo = {
+          provides.to-users.includes = [
+            den.aspects.test
+            den.aspects.effect
+          ];
+        };
 
-        expr = igloo.networking.hostName;
-        expected = "nixos";
+        expr = igloo.home-manager.users.tux.home.username;
+        expected = "right";
       }
     );
 
   };
 
-  flake.tests.working = {
-
-    test-something = denTest (
-      {
-        den,
-        iceberg, # igloo = nixosConfigurations.igloo.config
-        ...
-      }:
-      let inherit (den.lib) policy; in
-      {
-        den.hosts.x86_64-linux.iceberg.users.tux = { };
-        den.hosts.x86_64-linux.igloo.users.tux = { };
-
-        den.aspects.test.nixos = { };
-
-        den.aspects.iceberg.includes = [
-          (policy.when ({host, ...}: host.hasAspect den.aspects.test) {
-            nixos.networking.hostName = "wrong";
-          })
-        ];
-
-        den.aspects.igloo.includes = [
-          den.aspects.test
-        ];
-
-        expr = iceberg.networking.hostName;
-        expected = "nixos";
-      }
-    );
-
-  };
 }
