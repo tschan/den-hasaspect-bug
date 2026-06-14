@@ -2,16 +2,16 @@
   "nodes": {
     "den": {
       "locked": {
-        "lastModified": 1781376156,
-        "narHash": "sha256-/GXybz+d8f15E4kBkUWGFZnrbK8PAqXiLmEaDF/nQjU=",
-        "owner": "denful",
+        "lastModified": 1781466298,
+        "narHash": "sha256-oGp19jV7oQ32lZabgBdcv3GuKaMd3aH5ytVelynvSDg=",
+        "owner": "sini",
         "repo": "den",
-        "rev": "dfc4617c22e326892bf47a1a1a72a13d46aabb3e",
+        "rev": "56cc4f764d43f569fdbb21cd1591dcc9d6c69a4b",
         "type": "github"
       },
       "original": {
-        "owner": "denful",
-        "ref": "main",
+        "owner": "sini",
+        "ref": "feat/entity-gen-schema-port",
         "repo": "den",
         "type": "github"
       }
